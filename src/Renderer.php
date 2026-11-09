@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap.
  *
- * (c) 2013 Cees-Jan Kiewiet
+ * © 2013 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -111,7 +111,7 @@ final class Renderer
     /**
      * Add a blip to the center of the image.
      *
-     * @param string|null $image Image to use as blip.
+     * @param string|null $image File path, or null to use the default.
      */
     public function addCenterBlip(string|null $image = null): void
     {
@@ -131,8 +131,8 @@ final class Renderer
     /**
      * Add a tile to the base image.
      *
-     * @param PromiseInterface<string> $promise Promise from the get tile.
-     * @param Point                    $point   Point where to place the tile.
+     * @param PromiseInterface<string> $promise Asynchronous result of the tile lookup.
+     * @param Point                    $point   Destination coordinates for the tile.
      */
     private function addTile(PromiseInterface $promise, Point $point): void
     {
@@ -148,7 +148,7 @@ final class Renderer
     /**
      * Draw a blip on the image.
      *
-     * @param Blip $blip Blip to draw on the map.
+     * @param Blip $blip Marker to render on the map.
      */
     private function drawBlip(Blip $blip): void
     {
@@ -160,10 +160,10 @@ final class Renderer
     }
 
     /**
-     * Draw $image on $this->resultImage.
+     * Draw an image on the result.
      *
-     * @param string $image Image blob.
-     * @param Point  $point The point where to draw $image.
+     * @param string $image Encoded file contents.
+     * @param Point  $point Destination coordinates.
      */
     private function drawImage(string $image, Point $point): void
     {
@@ -173,7 +173,7 @@ final class Renderer
                 $point,
             );
 //        } catch (Throwable) {
-//            // Most likely an exception about a out of bounds past, we'll just ignore that
+//            // Ignore exceptions caused by an out-of-bounds paste.
 //        }
     }
 }

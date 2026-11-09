@@ -4,15 +4,21 @@ declare(strict_types=1);
 
 namespace WyriHaximus\StaticMap\Tests;
 
+use Imagine\Gd\Imagine;
 use Imagine\Image\Box;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use WyriHaximus\StaticMap\Blip;
 use WyriHaximus\StaticMap\LatLng;
 use WyriHaximus\StaticMap\Point;
 
 use function dirname;
+use function file_exists;
+use function sys_get_temp_dir;
+use function tempnam;
+use function unlink;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -46,6 +52,37 @@ final class BlipTest extends TestCase
     {
         $resultBlip = Blip::create($latLng);
         self::assertEquals($result, $resultBlip);
+    }
+
+    #[Test]
+    public function constructorWithInvalidImage(): void
+    {
+        self::expectException(RuntimeException::class);
+
+        // @phpstan-ignore ergebnis.noErrorSuppression
+        @ new Blip(new LatLng(0, 0), '/non/existent/path/to/image.jpg');
+    }
+
+    #[Test]
+    public function calculatePositionUsesImageWidthAndHeight(): void
+    {
+        $temporaryFile = tempnam(sys_get_temp_dir(), 'blip');
+        $imageFile     = $temporaryFile . '.png';
+        unlink($temporaryFile);
+
+        try {
+            new Imagine()->create(new Box(4, 2))->save($imageFile);
+
+            $blip = new Blip(new LatLng(0, 0), $imageFile);
+            self::assertEquals(
+                new Point(131, 137),
+                $blip->calculatePosition(new Point(0, 0), new Box(10, 20), 0),
+            );
+        } finally {
+            if (file_exists($imageFile)) {
+                unlink($imageFile);
+            }
+        }
     }
 
     /** @return iterable<array{0: LatLng, 1: string|null, 2: string}> */
