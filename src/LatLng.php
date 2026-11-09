@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap.
  *
- * (c) 2012 Cees-Jan Kiewiet
+ * © 2012 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -27,11 +27,11 @@ final readonly class LatLng
     }
 
     /**
-     * Sanitize value to be int and between $rangeBegin and $rangeEnd.
+     * Clamp a coordinate to the given range.
      *
-     * @param  float $value      Value to be sanitized
-     * @param  float $rangeBegin Begin of the range
-     * @param  float $rangeEnd   End of the range
+     * @param  float $value      Coordinate to constrain.
+     * @param  float $rangeBegin Lower bound.
+     * @param  float $rangeEnd   Upper bound.
      */
     private function sanitized(float $value, float $rangeBegin, float $rangeEnd): float
     {

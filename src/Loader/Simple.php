@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap and 90% based on \Imagine\Image\Point.
  *
- * (c) 2014 Cees-Jan Kiewiet
+ * © 2014 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WyriHaximus\StaticMap\Loader;
 
 use React\Promise\PromiseInterface;
+use RuntimeException;
 
 use function file_exists;
 use function file_get_contents;
@@ -31,7 +32,13 @@ final class Simple implements LoaderInterface
      */
     public function addImage(string $url): PromiseInterface
     {
-        return resolve(file_get_contents($url));
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileGetContents
+        $contents = file_get_contents($url);
+        if ($contents === false) {
+            throw new RuntimeException('Unable to open file');
+        }
+
+        return resolve($contents);
     }
 
     /**
@@ -43,6 +50,7 @@ final class Simple implements LoaderInterface
      */
     public function imageExists(string $url): PromiseInterface
     {
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileExists
         return resolve(file_exists($url));
     }
 

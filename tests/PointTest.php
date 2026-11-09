@@ -16,6 +16,7 @@ use WyriHaximus\StaticMap\Point;
 #[CoversMethod(Point::class, 'getY')]
 #[CoversMethod(Point::class, 'in')]
 #[CoversMethod(Point::class, 'move')]
+#[CoversMethod(Point::class, '__toString')]
 final class PointTest extends TestCase
 {
     #[Test]
@@ -38,6 +39,8 @@ final class PointTest extends TestCase
         yield [10, 23, new Box(10, 10), false];
         yield [42, 30, new Box(50, 50), true];
         yield [81, 16, new Box(50, 10), false];
+        yield [5, 0, new Box(5, 5), false];
+        yield [0, 5, new Box(5, 5), false];
     }
 
     #[Test]

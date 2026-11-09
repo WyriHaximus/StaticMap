@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap.
  *
- * (c) 2013 Cees-Jan Kiewiet
+ * © 2013 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -55,7 +55,7 @@ final class Geo
                 new Point((int) $tileWidthStart, (int) $tileHeightStart),
                 new Point((int) $tileWidthStop, (int) $tileHeightStop),
             ),
-            new Point((int) round($upperX + self::TILE_SIZE), (int) round($upperY + self::TILE_SIZE)),
+            new Point((int) ($upperX + self::TILE_SIZE), (int) ($upperY + self::TILE_SIZE)),
             new Box(
                 (int) (($maxWidthCount + 2) * self::TILE_SIZE),
                 (int) (($maxHeightCount + 2) * self::TILE_SIZE),

@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap and 90% based on \Imagine\Image\Point.
  *
- * (c) 2014 Cees-Jan Kiewiet
+ * © 2014 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -33,6 +33,7 @@ final readonly class Async implements LoaderInterface
 {
     private Browser $client;
 
+    /** @phpstan-ignore ergebnis.noConstructorParameterWithDefaultValue, ergebnis.noParameterWithNullableTypeDeclaration, ergebnis.noParameterWithNullDefaultValue */
     public function __construct(Browser|null $client = null)
     {
         if (! $client instanceof Browser) {
@@ -84,6 +85,7 @@ final readonly class Async implements LoaderInterface
         /** @var Deferred<string> $deferred */
         $deferred = new Deferred();
 
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fopen
         $readStream = fopen($url, 'r');
         if ($readStream === false) {
             throw new RuntimeException('Unable to open file');
@@ -116,6 +118,7 @@ final readonly class Async implements LoaderInterface
      */
     public function imageExists(string $url): PromiseInterface
     {
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileExists
         return resolve(file_exists($url));
     }
 
