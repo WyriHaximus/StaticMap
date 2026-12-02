@@ -16,6 +16,7 @@
     "minCoveredMsi": 100,
     "ignoreMsiWithNoMutations": true,
     "mutators": {
-        "@default": false
-    }
+        "@default": true
+    },
+    "threads": 64
 }

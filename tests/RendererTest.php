@@ -223,7 +223,7 @@ final class RendererTest extends AsyncTestCase
         foreach ($checkPoints as $checkPoint) {
             $rgbResult = imagecolorat($imResult, $checkPoint['point']['x'], $checkPoint['point']['y']);
             if ($rgbResult === false) {
-                throw new RuntimeException('Failed to get colour at point');
+                throw new RuntimeException('Failed to get color at point');
             }
 
             $colorsResult = imagecolorsforindex($imResult, $rgbResult);
