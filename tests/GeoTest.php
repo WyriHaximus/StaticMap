@@ -38,6 +38,14 @@ final class GeoTest extends TestCase
         self::assertSame(768, $box->base->getHeight());
     }
 
+    #[Test]
+    public function calculateBoxWithLargeOffset(): void
+    {
+        $box = Geo::calculateBox(new Box(1025, 1025), new Point(200, 0));
+
+        self::assertEquals(new Point(-2, -2), $box->tiles->start);
+    }
+
     /** @return iterable<array{0: LatLng, 1: int, 2: Point}> */
     public static function calculatePointProvider(): iterable
     {

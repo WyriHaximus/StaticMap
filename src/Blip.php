@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * This file is part of StaticMap.
  *
- * (c) 2013 - 2014 Cees-Jan Kiewiet
+ * © 2013 - 2014 Cees-Jan Kiewiet
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -33,10 +33,13 @@ final readonly class Blip
      * Factory method.
      *
      * @param LatLng      $latLng Coordinate object.
-     * @param string|null $image  Image filename or null to fallback to the default.
+     * @param string|null $image  File path, or null to use the default.
+     *
+     * @phpstan-ignore ergebnis.noParameterWithNullableTypeDeclaration, ergebnis.noParameterWithNullDefaultValue
      */
     public static function create(LatLng $latLng, string|null $image = null): Blip
     {
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileExists
         if ($image === null || ! file_exists($image)) {
             $image = __DIR__ . DIRECTORY_SEPARATOR . 'Img' . DIRECTORY_SEPARATOR . 'blip.png';
         }
@@ -46,7 +49,7 @@ final readonly class Blip
 
     /**
      * @param LatLng $latLng Coordinate object.
-     * @param string $image  Image filename.
+     * @param string $image  File path to load.
      */
     public function __construct(public LatLng $latLng, public string $image)
     {
@@ -62,8 +65,8 @@ final readonly class Blip
      * Calculate the position of the blip on the map image.
      *
      * @param Point $center Point on the image.
-     * @param Box   $size   Size of the image.
-     * @param int   $zoom   Zoom level of the map.
+     * @param Box   $size   Image dimensions.
+     * @param int   $zoom   Map magnification factor.
      */
     public function calculatePosition(Point $center, Box $size, int $zoom): Point
     {

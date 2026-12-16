@@ -34,23 +34,29 @@ final class RendererTest extends AsyncTestCase
     }
 
     /** @return iterable<array{0: array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}>, 1: ImagineInterface}> */
-    public static function smallRenderProvider(): iterable
+    private static function checkPointsProvider(string $fileName): iterable
     {
-        $imagines = self::imagineProvider();
-        foreach ($imagines as $imagine) {
-            $contents = file_get_contents(TilesTest::getBaseTilesPath() . 'RenderSmallTest.json');
-            if ($contents === false) {
-                throw new RuntimeException('Failed to open RenderSmallTest.json');
-            }
+        // @phpstan-ignore wyrihaximus.reactphp.blocking.function.fileGetContents
+        $contents = file_get_contents(TilesTest::getBaseTilesPath() . $fileName);
+        if ($contents === false) {
+            throw new RuntimeException('Failed to open ' . $fileName);
+        }
 
-            /** @var array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $json */
-            $json = json_decode($contents, true);
+        /** @var array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $json */
+        $json = json_decode($contents, true);
 
+        foreach (self::imagineProvider() as $imagine) {
             yield [
                 $json,
                 $imagine,
             ];
         }
+    }
+
+    /** @return iterable<array{0: array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}>, 1: ImagineInterface}> */
+    public static function smallRenderProvider(): iterable
+    {
+        yield from self::checkPointsProvider('RenderSmallTest.json');
     }
 
     /** @param array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $checkPoints */
@@ -77,21 +83,7 @@ final class RendererTest extends AsyncTestCase
     /** @return iterable<array{0: array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}>, 1: ImagineInterface}> */
     public static function mediumRenderProvider(): iterable
     {
-        $imagines = self::imagineProvider();
-        foreach ($imagines as $imagine) {
-            $contents = file_get_contents(TilesTest::getBaseTilesPath() . 'RenderMediumTest.json');
-            if ($contents === false) {
-                throw new RuntimeException('Failed to open RenderMediumTest.json');
-            }
-
-            /** @var array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $json */
-            $json = json_decode($contents, true);
-
-            yield [
-                $json,
-                $imagine,
-            ];
-        }
+        yield from self::checkPointsProvider('RenderMediumTest.json');
     }
 
     /** @param array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $checkPoints */
@@ -118,21 +110,7 @@ final class RendererTest extends AsyncTestCase
     /** @return iterable<array{0: array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}>, 1: ImagineInterface}> */
     public static function bigRenderProvider(): iterable
     {
-        $imagines = self::imagineProvider();
-        foreach ($imagines as $imagine) {
-            $contents = file_get_contents(TilesTest::getBaseTilesPath() . 'RenderBigTest.json');
-            if ($contents === false) {
-                throw new RuntimeException('Failed to open RenderBigTest.json');
-            }
-
-            /** @var array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $json */
-            $json = json_decode($contents, true);
-
-            yield [
-                $json,
-                $imagine,
-            ];
-        }
+        yield from self::checkPointsProvider('RenderBigTest.json');
     }
 
     /** @param array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $checkPoints */
@@ -159,21 +137,7 @@ final class RendererTest extends AsyncTestCase
     /** @return iterable<array{0: array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}>, 1: ImagineInterface}> */
     public static function centerBlipProvider(): iterable
     {
-        $imagines = self::imagineProvider();
-        foreach ($imagines as $imagine) {
-            $contents = file_get_contents(TilesTest::getBaseTilesPath() . 'RenderCenterBlipTest.json');
-            if ($contents === false) {
-                throw new RuntimeException('Failed to open RenderCenterBlipTest.json');
-            }
-
-            /** @var array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $json */
-            $json = json_decode($contents, true);
-
-            yield [
-                $json,
-                $imagine,
-            ];
-        }
+        yield from self::checkPointsProvider('RenderCenterBlipTest.json');
     }
 
     /** @param array<array{point: array{x: int, y: int}, colors: array{red: int, green: int, blue: int, alpha: int}}> $checkPoints */
@@ -223,7 +187,7 @@ final class RendererTest extends AsyncTestCase
         foreach ($checkPoints as $checkPoint) {
             $rgbResult = imagecolorat($imResult, $checkPoint['point']['x'], $checkPoint['point']['y']);
             if ($rgbResult === false) {
-                throw new RuntimeException('Failed to get colour at point');
+                throw new RuntimeException('Failed to get color at point');
             }
 
             $colorsResult = imagecolorsforindex($imResult, $rgbResult);

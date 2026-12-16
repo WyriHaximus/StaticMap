@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+use ShipMonk\CoverageGuard\Config;
+use ShipMonk\CoverageGuard\Rule\EnforceCoverageForMethodsRule;
+
+return (static function (): Config {
+    $config = new Config();
+
+    $config->addRule(new EnforceCoverageForMethodsRule(
+        requiredCoveragePercentage: 80,
+        minExecutableLines: 1,
+    ));
+
+    return $config;
+})();
